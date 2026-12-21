@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "UV Willak",
+    "slug": "semaforo-uv",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "semaforouv",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.uvbytheoreos.semaforouv"
+    },
+    "android": {
+      "package": "com.uvbytheoreos.semaforouv",
+      "adaptiveIcon": {
+        "backgroundColor": "#7F1D43",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-background-task",
+      [
+        "expo-notifications",
+        {
+          "color": "#7F1D43"
+        }
+      ],
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "UV Willak usa tu ubicación para mostrarte el UV de donde estás. Solo se envían coordenadas redondeadas (unos 11 km) y no se guardan en el servidor.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ]
+    ]
+  }
+}

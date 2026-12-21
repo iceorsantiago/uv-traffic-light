@@ -1,0 +1,183 @@
+{
+  "period": [
+    "2023-01-01",
+    "2025-12-31"
+  ],
+  "days": 1096,
+  "daily_max": {
+    "count": 1096.0,
+    "mean": 8.85,
+    "std": 1.35,
+    "min": 1.65,
+    "25%": 8.7,
+    "50%": 9.2,
+    "75%": 9.65,
+    "max": 10.45
+  },
+  "thresholds": {
+    "green_below": 3,
+    "red_from": 6,
+    "note": "red from UVI 6 (WHO high), decision D-01"
+  },
+  "scenario_raw_model": {
+    "pct_days_reach_red": 94.6,
+    "pct_days_reach_very_high_or_more": 86.5,
+    "pct_days_reach_extreme": 0.0,
+    "daily_max_mean": 8.85,
+    "daily_max_max": 10.45,
+    "daylight_hours_by_light_pct": {
+      "red": 42.0,
+      "green": 32.9,
+      "yellow": 25.1
+    },
+    "red_hours_distribution": {
+      "10": 628,
+      "11": 894,
+      "12": 932,
+      "13": 934,
+      "14": 864,
+      "15": 639,
+      "16": 5
+    },
+    "red_window_p10_p90_hour": [
+      10,
+      15
+    ]
+  },
+  "scenario_corrected_as_served": {
+    "pct_days_reach_red": 97.0,
+    "pct_days_reach_very_high_or_more": 95.3,
+    "pct_days_reach_extreme": 89.8,
+    "daily_max_mean": 13.91,
+    "daily_max_max": 16.91,
+    "daylight_hours_by_light_pct": {
+      "red": 49.0,
+      "green": 30.9,
+      "yellow": 20.1
+    },
+    "red_hours_distribution": {
+      "9": 267,
+      "10": 926,
+      "11": 977,
+      "12": 998,
+      "13": 993,
+      "14": 946,
+      "15": 662,
+      "16": 5
+    },
+    "red_window_p10_p90_hour": [
+      10,
+      15
+    ]
+  },
+  "pct_days_reach_red": 97.0,
+  "daylight_hours_by_light_pct": {
+    "red": 49.0,
+    "green": 30.9,
+    "yellow": 20.1
+  },
+  "red_hours_distribution": {
+    "9": 267,
+    "10": 926,
+    "11": 977,
+    "12": 998,
+    "13": 993,
+    "14": 946,
+    "15": 662,
+    "16": 5
+  },
+  "red_window_p10_p90_hour": [
+    10,
+    15
+  ],
+  "monthly_daily_max": {
+    "1": {
+      "mean": 8.97,
+      "min": 2.7,
+      "max": 9.95
+    },
+    "2": {
+      "mean": 9.39,
+      "min": 2.05,
+      "max": 10.35
+    },
+    "3": {
+      "mean": 9.18,
+      "min": 3.15,
+      "max": 10.45
+    },
+    "4": {
+      "mean": 9.04,
+      "min": 2.9,
+      "max": 10.2
+    },
+    "5": {
+      "mean": 8.23,
+      "min": 2.2,
+      "max": 9.6
+    },
+    "6": {
+      "mean": 7.99,
+      "min": 2.5,
+      "max": 8.95
+    },
+    "7": {
+      "mean": 8.14,
+      "min": 1.65,
+      "max": 9.25
+    },
+    "8": {
+      "mean": 9.04,
+      "min": 3.5,
+      "max": 9.85
+    },
+    "9": {
+      "mean": 9.34,
+      "min": 4.75,
+      "max": 10.1
+    },
+    "10": {
+      "mean": 9.35,
+      "min": 3.55,
+      "max": 10.1
+    },
+    "11": {
+      "mean": 8.91,
+      "min": 3.7,
+      "max": 9.75
+    },
+    "12": {
+      "mean": 8.67,
+      "min": 4.05,
+      "max": 9.45
+    }
+  },
+  "cloud_effect_mean_pct_reduction": 8.2,
+  "physical_check": {
+    "elevation_m": 2297.0,
+    "ozone_du": 260,
+    "altitude_gain_per_km": 0.06,
+    "model_clear_sky_max": 10.5,
+    "physical_clear_sky_max": 16.93,
+    "physical_clear_sky_daily_max_mean": 15.27,
+    "pct_days_physical_ceiling_ge_11": 100.0,
+    "model_over_physical_clear_ratio_at_noon_mean": 0.63,
+    "reference_ground_records": "Parra et al. 2019 (Quito 2010-2014): UVI > 11 on 40-76 % of days per month"
+  },
+  "crossval": {
+    "n_days": 1096,
+    "pearson_daily_max_vs_nasa": 0.267,
+    "spearman_daily_max_vs_nasa": 0.344,
+    "mean_om_daily_max": 8.85,
+    "mean_nasa": 1.73,
+    "ratio_om_over_nasa": 5.13
+  },
+  "open_meteo_meta": {
+    "elevation_m": 2297.0,
+    "grid_lat": 0.38664323,
+    "grid_lon": -78.17825
+  },
+  "nasa_meta": {
+    "grid_elevation_m": 2676.14
+  }
+}

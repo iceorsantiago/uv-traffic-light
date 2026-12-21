@@ -1,0 +1,34 @@
+# Render blueprint: one Docker web service serving API + PWA.
+#
+# Verified against Render's docs on 2026-10-21:
+#  * free web services spin down after 15 minutes without traffic and take ~1 minute to wake up
+#  * 750 free instance hours per workspace per month
+#  * the filesystem is ephemeral (SQLite is lost on deploy/restart/spin-down), hence SEED_DEMO
+#  * RENDER_EXTERNAL_URL (the public URL) is set by Render, so PUBLIC_BASE_URL and CORS need no manual value
+services:
+  - type: web
+    name: uvbytheoreos
+    runtime: docker
+    plan: free
+    branch: main            # main = the working and delivery branch (D-17, R-01)
+    autoDeploy: false       # deploys are manual: Render dashboard > Manual Deploy > Deploy latest commit
+    region: virginia        # closest listed region to Ecuador; measure latency from Urcuqui (R-10)
+    healthCheckPath: /api/health
+    envVars:
+      - key: PHONE_HASH_SECRET
+        generateValue: true
+      - key: JWT_SECRET      # signs the account tokens (JWS, HS256)
+        generateValue: true
+      - key: GATEWAY_TOKEN   # shared secret for /api/gateway/sms; without it the route is open (A-12)
+        generateValue: true
+      - key: SEED_DEMO       # example profile after every wipe of the ephemeral disk (R-08)
+        value: "true"
+      - key: ENABLE_KICHWA   # unreviewed translation: stays off in production (R-05)
+        value: "false"
+      - key: UV_CORRECTION
+        value: clear_sky
+      # LATITUDE / LONGITUDE keep their defaults until the team confirms the campus point with a GPS (R-05)
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false

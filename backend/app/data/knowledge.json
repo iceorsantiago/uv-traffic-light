@@ -1,0 +1,53 @@
+{
+  "_comment": "Agronomic knowledge base. Rules are conservative, literature-informed heuristics for field-work planning, NOT validated agronomic prescriptions. 'evidence' marks how strongly each rule is supported; everything marked 'heuristic' must be reviewed with the mentor/agronomist before real-world use. Kichwa strings (qu) are DRAFTS pending native-speaker review.",
+  "review": {"status": "unreviewed", "reviewer": null, "date": null, "sheet": "docs/REVIEW_AGRONOMY.md"},
+  "references": {
+    "who2002": "World Health Organization, WMO, UNEP & ICNIRP. (2002). Global solar UV index: A practical guide. WHO.",
+    "jenkins2009": "Jenkins, G. I. (2009). Signal transduction in responses to UV-B radiation. Annual Review of Plant Biology, 60, 407-431.",
+    "jansen2012": "Jansen, M. A. K., & Bornman, J. F. (2012). UV-B radiation: from generic stress to specific regulation. Physiologia Plantarum, 145(4), 501-504.",
+    "robson2015": "Robson, T. M., et al. (2015). Re-interpreting plant morphological responses to UV-B radiation. Plant, Cell & Environment, 38(5), 856-866."
+  },
+  "stages": {
+    "seedling": {"es": "Siembra / plántula", "qu": "Mallki / sacha"},
+    "vegetative": {"es": "Crecimiento", "qu": "Wiñay"},
+    "flowering": {"es": "Floración", "qu": "Sisay"},
+    "harvest": {"es": "Fructificación / cosecha", "qu": "Tarpuy tukuy"}
+  },
+  "stage_advice": {
+    "seedling": {
+      "green": "Buen momento para sembrar y trasplantar.",
+      "yellow": "Trasplante temprano o por la tarde; proteja plántulas del sol directo.",
+      "red": "Evite trasplantar al mediodía; plántulas son sensibles. Use sombra y riegue.",
+      "evidence": "heuristic",
+      "refs": ["jansen2012", "robson2015"]
+    },
+    "vegetative": {
+      "green": "Labores normales de campo.",
+      "yellow": "Concentre labores pesadas en la mañana; riegue temprano.",
+      "red": "Labore antes de las 10:00 o después de las 15:00; riegue temprano.",
+      "evidence": "heuristic",
+      "refs": ["jenkins2009", "robson2015"]
+    },
+    "flowering": {
+      "green": "Labores normales; buen momento para polinización y manejo.",
+      "yellow": "Evite aplicar agroquímicos al mediodía; prefiera mañana temprano.",
+      "red": "No aplique agroquímicos al mediodía; evite estrés en floración, riegue temprano.",
+      "evidence": "heuristic",
+      "refs": ["jansen2012"]
+    },
+    "harvest": {
+      "green": "Buen momento para cosechar.",
+      "yellow": "Coseche temprano; frutas expuestas al sol pueden dañarse.",
+      "red": "Coseche antes de las 10:00 o después de las 15:00; proteja fruta del sol directo.",
+      "evidence": "heuristic",
+      "refs": ["robson2015"]
+    }
+  },
+  "crops": {
+    "maize": {"es": "Maíz", "qu": "Sara", "note": "Cultivo de alta exposición: planifique labores fuera de horas pico."},
+    "beans": {"es": "Fréjol", "qu": "Purutu", "note": "Hojas jóvenes sensibles: evite aplicaciones al mediodía."},
+    "tomato": {"es": "Tomate", "qu": "Tomati", "note": "Fruto expuesto puede escaldarse: mantenga follaje o use malla."},
+    "avocado": {"es": "Aguacate", "qu": "Palta", "note": "Fruto y corteza expuestos pueden dañarse: proteja ramas jóvenes."},
+    "sugarcane": {"es": "Caña de azúcar", "qu": "Kaña", "note": "Largas jornadas al sol: priorice protección del trabajador."}
+  }
+}

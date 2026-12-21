@@ -1,0 +1,41 @@
+# Confidential Ideatón material (institutional info, only for the event)
+reto6_*/
+Proposed*Architecture.pdf
+*.docx
+*.pdf
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Analysis raw downloads (re-fetched by the script)
+analysis/data/
+uv.log
+*.tsbuildinfo
+
+# Local tool config and logs
+.claude/
+*.log
+/package-lock.json
