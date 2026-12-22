@@ -1,0 +1,26 @@
+# One-command setup: API + web app on http://localhost:8000
+#
+#   docker compose up -d          # pulls the published image (or builds it from this repo if the pull fails)
+#   docker compose logs -f api
+#   docker compose down           # add -v to also delete the SQLite volume
+#
+# Optional settings go in a .env file next to this one (see .env.example). For anything reachable from
+# the internet set PHONE_HASH_SECRET, JWT_SECRET and GATEWAY_TOKEN to long random values.
+services:
+  api:
+    image: ghcr.io/iceorsantiago/uv-traffic-light:${UV_WILLAK_VERSION:-0.1.0}
+    build: .
+    ports:
+      - "${UV_WILLAK_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SEED_DEMO: ${SEED_DEMO:-true}   # one example profile (fake phone +593990000000) for the demo
+      DATABASE_URL: sqlite:////data/semaforo_uv.db
+    volumes:
+      - uv-data:/data
+    restart: unless-stopped
+
+volumes:
+  uv-data:
