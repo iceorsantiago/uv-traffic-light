@@ -10,9 +10,23 @@ UV Willak turns the ultraviolet index at Yachay Tech and Urcuquí (Imbabura, Ecu
 
 Built for the **YOSW 2026 Ideathon, Challenge 6 ("Semáforo UV")**, October 2026. The user interface is in Spanish.
 
-<p align="center">
-  <img src="docs/demo.gif" width="300" alt="Demo of the web app in a phone layout: the UV traffic light for Yachay Tech, the hourly UV chart, dragging the &quot;what if the UV were…&quot; slider from green to red while the minutes to sunburn drop, and the SMS simulator answering the misspelled command UB and the command HORA.">
-</p>
+<table>
+<tr>
+<td width="400" valign="top"><img src="docs/demo.gif" width="390" alt="Demo of the web app in a phone layout: the UV traffic light for Yachay Tech, the hourly UV chart, dragging the &quot;what if the UV were…&quot; slider from green to red while the minutes to sunburn drop, and the SMS simulator answering the misspelled command UB and the command HORA."></td>
+<td valign="top">
+
+**In the demo** (web app, phone layout)
+
+1. **Hoy**: the UV traffic light for Yachay Tech, with health advice for the current reading.
+2. **Horas**: the hourly UV chart, to pick when to work outdoors.
+3. **¿Y si el UV fuera…?**: dragging the slider from green to red; the WHO advice and the minutes to sunburn for each skin type change with it.
+4. **SMS**: the simulator answers the misspelled command `UB` and the command `HORA` in under 160 characters.
+
+The demo was recorded at night, so the live reading is 0.0 (green); the slider shows the red range.
+
+</td>
+</tr>
+</table>
 
 ## Download and install
 
