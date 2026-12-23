@@ -20,7 +20,6 @@ services:
       DATABASE_URL: sqlite:////data/semaforo_uv.db
     volumes:
       - uv-data:/data
-    restart: unless-stopped
 
 volumes:
   uv-data:
