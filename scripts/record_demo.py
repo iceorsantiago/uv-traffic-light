@@ -147,7 +147,7 @@ def flow(page: Page, url: str) -> float:
 
 
 def to_gif(video: Path, out: Path, start: float, max_mb: float) -> None:
-    attempts = [(12, 360, 160), (10, 360, 128), (10, 320, 96), (8, 300, 80)]
+    attempts = [(10, 390, 128), (8, 390, 96), (8, 360, 80), (8, 300, 64)]
     for fps, width, colors in attempts:
         vf = (
             f"fps={fps},scale={width}:-1:flags=lanczos,split[a][b];"
@@ -191,7 +191,9 @@ def main() -> None:
         ctx.close()
 
         # 2. Same flow on the saved responses, recorded. Requests not in the HAR fail instead of going live.
-        size = {"width": PHONE["viewport"]["width"] * 2, "height": PHONE["viewport"]["height"] * 2}
+        # The video must be exactly the viewport size: a bigger one puts the page in the top-left corner
+        # and fills the rest with grey (the v0.1.0 GIF had the app in a quarter of the frame).
+        size = dict(PHONE["viewport"])
         ctx = browser.new_context(**PHONE, record_video_dir=tmp, record_video_size=size)
         ctx.route_from_har(str(har), url=API, not_found="abort")
         page = ctx.new_page()
