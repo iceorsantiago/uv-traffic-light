@@ -1,6 +1,6 @@
 # Logos «UV Willak» (propuesta pendiente de confirmar)
 
-> **Estado: propuesta, no adoptada.** El nombre «Willak» (el que avisa o informa; raíz *willana*, en Imbabura quizá «Billak») **no está confirmado** por un hablante de kichwa de Imbabura. La app sigue llamándose «UV Chiki» en el código. No cambiar nombre, textos ni iconos de la app hasta tener esa confirmación (ver `docs/CAMBIOS_Y_DECISIONES.md`).
+> **Estado: propuesta, no adoptada.** El nombre «Willak» (el que avisa o informa; raíz *willana*, en Imbabura quizá «Billak») **no está confirmado** por un hablante de kichwa de Imbabura. La app sigue llamándose «UV Chiki» en el código. No cambiar nombre, textos ni iconos de la app hasta tener esa confirmación (ver [`docs/REVIEW_KICHWA.md`](../../REVIEW_KICHWA.md)).
 > Mismo diseño que `docs/brand/` (v4): solo cambia la palabra CHIKI por WILLAK. La ilustración del campus es de Compufest / Yachay Tech (arte de terceros): leer la advertencia de `docs/brand/README.md` antes de publicar.
 
 ## Estático «atardecer» con todas las luces encendidas (alta calidad)

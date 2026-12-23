@@ -19,7 +19,7 @@ Diseño y justificación: [`docs/mobile/MOBILE_APP_PLAN.md`](../docs/mobile/MOBI
 | **Avisos locales** (el UV sube a amarillo/rojo, resumen de la mañana) | ✅ en código y pruebas · ⚠️ **sin probar en un teléfono real** | Se programan con el pronóstico guardado; funcionan sin internet |
 | **Respaldo por SMS** (abre el compositor con «UV») | ✅ en código · se **oculta** si no hay número de pasarela | Hoy nada responde ese SMS (ver riesgo #6 del plan) |
 | Actualización en segundo plano | ⚠️ implementada, **sin probar en dispositivo** | El sistema decide cuándo corre; no dependemos de ella |
-| GPS opcional + mapa (OpenStreetMap), mapa en vivo con rastro, botón de ubicar, marca de agua «Actualizado/Reubicado», hora de Ecuador, «actualizar» sin caché | ✅ **hecho** (2026-10-22) | Permiso solo con la app abierta; ver «Privacidad» y `docs/CAMBIOS_Y_DECISIONES.md` §14 |
+| GPS opcional + mapa (OpenStreetMap), mapa en vivo con rastro, botón de ubicar, marca de agua «Actualizado/Reubicado», hora de Ecuador, «actualizar» sin caché | ✅ **hecho** (2026-10-22) | Permiso solo con la app abierta; ver la regla 5 de [Reglas de seguridad de la interfaz](#reglas-de-seguridad-de-la-interfaz) |
 | Push remoto (FCM), widget, vincular con el perfil SMS | ❌ **no iniciado** (Fases 3-4 del plan) | |
 | Kichwa | ❌ oculto hasta que lo revise un hablante nativo | Lee `kichwa_enabled` de `/api/meta` |
 
@@ -109,8 +109,8 @@ Incluye los valores límite (2.9, 2.95, 3, 5.95, 6, 7.95, 8, 10.95, 11).
 
 Hecho en esta rama (no hay emulador ni teléfono en el equipo de desarrollo):
 
-- `npm test`: **187 pruebas** (paridad Python↔TS, estimación sin conexión, máquina de estados, avisos, enlace SMS, accesibilidad del semáforo, posición del sol, deslizador y selección del gráfico).
-- `npx tsc --noEmit`: sin errores · `npx expo-doctor`: 20/20.
+- `npm test`: **223 pruebas** (paridad Python↔TS, estimación sin conexión, máquina de estados, avisos, enlace SMS, accesibilidad del semáforo, posición del sol, deslizador, selección del gráfico y firma del APK de release).
+- `npx tsc --noEmit`: sin errores · `npx expo-doctor`: 19/20 (19 paquetes van una versión menor por detrás de lo que espera el SDK 58).
 - `npx expo export --platform android`: el bundle Hermes (3.0 MB) compila. (Se sustituyó una librería de íconos por 6 íconos SVG propios: la librería sumaba ~2 MB.)
 - Vista web (react-native-web) de **Ahora**, **Horas** y **Perfil** con datos de día, revisada con capturas.
 
@@ -125,4 +125,4 @@ compositor SMS, tarea en segundo plano, arranque en un equipo de gama baja.
 El semáforo es **rojo desde UVI 6** (nivel «alto» de la OMS), amarillo de 3 a 5.9 y verde por debajo de 3; debajo del titular se ve la barra de 5 niveles de la OMS.
 Color, palabra y titular salen de **una sola tabla** (`LIGHTS` en `src/domain/classification.ts`), comprobada contra el backend con `contract/contract-fixtures.json`.
 El sol de la escena sigue el **reloj del teléfono** y la posición solar real (misma fórmula que el backend, verificada contra una librería independiente), así que sigue avanzando sin conexión.
-Detalle y estado de cada cambio: [`docs/CAMBIOS_Y_DECISIONES.md`](../docs/CAMBIOS_Y_DECISIONES.md).
+Cambios por versión: [`CHANGELOG.md`](../CHANGELOG.md).
